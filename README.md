@@ -1,73 +1,58 @@
-# 📊 Projet de Classification d'Animaux
+# 📊 Animal Classification Project
 
-Ce projet a pour but de classifier des images d'animaux en **3 catégories** :  
-- 🐶 **Chien (dog)**  
-- 🐱 **Chat (cat)**  
-- 🦁 **Animal sauvage (wild)**  
+This project aims to classify animal images into three categories:  
+- 🐶 **Dog**  
+- 🐱 **Cat**  
+- 🦁 **Wild animal**
 
-Nous utilisons un modèle de **CNN (Convolutional Neural Network)** pour effectuer cette tâche de classification. 
+I use a Convolutional Neural Network (CNN) to perform this classification task.
 
-[**Lien des données Kaggle**](https://www.kaggle.com/datasets/andrewmvd/animal-faces/)
-
----
-## 🚨Data🚨
-
-Les données ne sont pas présentes dans le zip rendu de par le poids de ce dernier qui rend le dépôt impossible sur moodle. 
+[**Kaggle dataset link**](https://www.kaggle.com/datasets/andrewmvd/animal-faces/)
 
 ---
-## 🫂 Live Share
+## 🚨 Data
 
-Nous travaillons avec l'extension Visual Code **Live Share** lors des séances de tp. Vivien a donc tous les commit car host la session. 
-
----
-
-## 📥 Données
-
-[**Lien des données Kaggle**](https://www.kaggle.com/datasets/andrewmvd/animal-faces/)
-
-C'est une base de données connue pour l'entraînement à la classification d'images.  
-- **Presque pas de prétraitement nécessaire :** les images sont déjà normalisées.  
-- **Format d'origine :** plan serré sur le visage des animaux, bien cadré, avec une résolution de **512x512 pixels**.
-- **16 130** images d'animaux
-- Nous avons aussi déplacer certaines données pour avoir **70% test et 30% validation**
+The dataset is not included in the repository due to its size, which prevented uploading it on github.
 
 ---
+## 📥 Dataset
 
-## 🖼️ Prétraitement des Images
+[**Kaggle dataset link**](https://www.kaggle.com/datasets/andrewmvd/animal-faces/)
 
-Nous avons néanmoins réduit la taille des images à **128x128 pixels**.  
-Cela permet de :  
-- ✅ Se concentrer sur les **traits importants** de l'animal.  
-- 🚫 **Éliminer les détails inutiles** qui pourraient perturber l'apprentissage.  
-- ⚡ **Accélérer le temps de calcul** grâce à un nombre de pixels réduit.  
-- 🔉 **Réduire le bruit** : dans un cas où le change est plus significatif cela permet de limiter la capacité du modèle à "mémoriser" des détails spécifiques à certaines images, favorisant ainsi la généralisation.
-
----
-
-
-## 📂 Organisation du Projet
-
-- **`projet.py`** : contient tout le code pour l'entraînement, la validation et la visualisation des résultats.  
-- **`models_pth`** : sauvegardes de l’état du modèle selon *N* epoch.  
-- **`data/`** : dossier des données d’entraînement (`train/`) et de validation (`val/`), organisées par classe.
-- **`subsripts`** : contient les scripts python qui servent à certains traitements spécifiques comme la génération de statistiques, corrections des données, etc...
-- **̀̀`assets/`** : répertoire contenant les images utilisées dans ce readme et les statistiques 
-- **`presentation/`** : slides pour la présentation du projet
+This is a well-known dataset for image classification training.  
+- **Almost no preprocessing required:** images are already normalized.  
+- **Original format:** close-up, well-framed animal faces at **512×512 pixels**.  
+- **16,130** animal images.  
+- I also moved some data to obtain **70% test and 30% validation**.
 
 ---
+## 🖼️ Image Preprocessing
 
-## 🧠 Modèle Enregistré
-
-Le fichier **`animal_classifier.pth`** correspond à un modèle déjà entraîné.  
-Cela permet de :  
-- ⚡ Reprendre rapidement l'entraînement si nécessaire.  
-- 🔍 Effectuer des tests ou des inférences sans devoir réentraîner le modèle.
+I reduced image size to **128×128 pixels**. This enables:  
+- ✅ Focus on the animal’s **salient features**.  
+- 🚫 Remove **irrelevant details** that may hinder learning.  
+- ⚡ Speed up computation due to fewer pixels.  
+- 🔉 Reduce noise: when background variation is significant, downscaling helps limit the model’s ability to memorize image-specific details, thereby improving generalization.
 
 ---
+## 📂 Project Structure
 
-## ⚙️ Prérequis du projet
+- **`projet.py`**: contains the code for training, validation and result visualization.  
+- **`models_pth`**: saved model states for various epochs.  
+- **`subsripts`**: contains Python scripts used for specific tasks such as generating statistics, correcting data, etc.  
+- **`assets/`**: directory containing images used in this README and the statistics.
 
-Nous utilisons des librairies python spécifiques vous aurez peut-être besoin de taper une de ces commandes 
+---
+## 🧠 Saved Model
+
+The file **`animal_classifier.pth`** corresponds to a pre-trained model. It allows you to:  
+- ⚡ Quickly resume training if needed.  
+- 🔍 Run tests or inference without retraining from scratch.
+
+---
+## ⚙️ Project Requirements
+
+I use several Python packages. You may need to run the following commands:
 ```bash
 pip install pandas
 pip install matplotlib
@@ -81,73 +66,66 @@ pip install os
 pip install seaborn
 ```
 
-🐍🔥 L'installation de **PyTorch** pour les gpu avec cuda dépend de la carte graphique, par exemple, dans notre cas, nous avons installé la **version 12.1** pour une **Nvidia RTX 4070 laptop**
+🐍🔥 Installing PyTorch with GPU support (CUDA) depends on your GPU. In our case we installed **version 12.1** for an **Nvidia RTX 4070 Laptop**.
 
 ---
+## 🚀 Running the Project
 
-## 🚀 Lancer le Projet
-
-Pour exécuter le projet :  
+To run the project:
 ```bash
 python3 projet.py
 ```
 ---
 ## 📈 Performance
 
-**À l'UCA (Intel® Core™ i7-8700)** : ~ 7,5 mins par epoch
+- On an UCA machine (Intel® Core™ i7-8700): ~7.5 minutes per epoch.
 
+Tested with an NVMe M.2 SSD and 32 GB of RAM:
 
-Réalisé avec un **SSD NVME M.2 et 32Go de RAM** :
-
-- **Intel® Core™ i9-14900HX** : ~ 2 mins par epoch
-
-- **En ajoutant RTX 4070 Laptop (25% usage et 3.5Go VRAM sur 8)** : ~ 30 secondes par epoch, le processeur n'est plus qu'utilisé à ~15-20%
+- **Intel® Core™ i9-14900HX**: ~2 minutes per epoch.
+- Adding an **RTX 4070 Laptop** (25% usage, ~3.5 GB VRAM of 8 GB): ~30 seconds per epoch; CPU utilization drops to ~15–20%.
 
 ---
+## 🚨 Issues and Lessons Learned
 
-## 📊 Statistiques
+During this project we encountered several challenges:
 
-![Distribution des données entre entraînement et validation avant changement](./assets/Repartition_Image_TrainVal.png)
+- **Inadequate data split (90/10)**:
+    - ❌ Too few validation examples.
+    - ❌ Overfitting on the training set.
+    - ✅ Adjusted to 70/30 for greater robustness.
 
-![Distribution des données entre les différentes classes](./assets/Repartition_Image.png)
+- **Underpowered infrastructure**:
+    - ❌ Initial use of IUT PCs (7.5 min/epoch).
+    - ❌ Slower development cycles.
+    - ✅ Migrated to more powerful hardware (30 s/epoch).
 
-![Performance du modèle 70/30%](./assets/accuracy_vs_epochs.png)
+- **Code architecture**:
+    - ❌ All code in a single file.
+    - ❌ Full restart required after each change.
+    - ✅ Split tasks across multiple files.
 
-![Performance du modèle 70/30% vs 90/10%](./assets/accuracy_comparison.png)
+---
+## 📊 Statistics
 
-![Evolution du Loss](./assets/training_loss_evolution.png)
+![Distribution between training and validation before change](./assets/Repartition_Image_TrainVal.png)
+
+![Class distribution](./assets/Repartition_Image.png)
+
+![Model performance 70/30%](./assets/accuracy_vs_epochs.png)
+
+![Model performance 70/30% vs 90/10%](./assets/accuracy_comparison.png)
+
+![Loss evolution](./assets/training_loss_evolution.png)
 
 ![CNN vs DT](./assets/cnn_vs_dt_comparison.png)
 
-![matrice de confustion](./assets/matrice_confusion_100epochs.png)
+![Confusion matrix](./assets/matrice_confusion_100epochs.png)
 
-Utilisation des ressources sur **Intel® Core™ i9-14900HX** :
+Resource usage on **Intel® Core™ i9-14900HX**:
 
-![Intel® Core™ i9-14900HX stat](./assets/cpu.png)
+![Intel® Core™ i9-14900HX stats](./assets/cpu.png)
 
-Utilisation des ressources en ajoutant **RTX 4070 Laptop** :
+Resource usage with **RTX 4070 Laptop**:
 
 ![RTX 4070 Laptop](./assets/gpu.png)
-
----
-
-## 🚨 Erreurs et Apprentissages
-
-Durant ce projet, nous avons rencontré plusieurs difficultés :
-
-- **Répartition des données inadéquate (90/10)** :
-    - ❌ Trop peu de données de validation
-    - ❌ Surapprentissage sur les données d'entraînement
-    - ✅ Correction vers 70/30 pour plus de robustesse
-
-- **Infrastructure sous-dimensionnée** :
-    - ❌ Utilisation initiale des PC de l'IUT (7.5 min/epoch)
-    - ❌ Temps de développement ralenti
-    - ✅ Migration vers hardware plus puissant (30s/epoch)
-
-- **Architecture du code** :
-    - ❌ Code dans un seul fichier
-    - ❌ Redémarrage complet à chaque modification
-    - ✅ Séparation des différentes tâches en plusieurs fichiers
-
----
